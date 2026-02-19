@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Calculadora de Emissao de CO2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Manrope:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="Css/style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-content">
+        <div>
+          <h1>🍃 Calculadora de Emissao de CO2</h1>
+          <p class="subtitle">
+            Estime emissao de carbono por viagem, compare transportes e
+            descubra seus creditos.
+          </p>
+        </div>
+        <div class="badge">Transporte + Impacto</div>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="panel">
+        <form id="calc-form" class="calc-form">
+          <div class="field-group">
+            <label for="origin">Origem</label>
+            <input
+              type="text"
+              id="origin"
+              name="origin"
+              placeholder="Ex.: Avenida Paulista"
+              autocomplete="address-level2"
+              list="cities"
+              required
+            />
+          </div>
+          <div class="field-group">
+            <label for="destination">Destino</label>
+            <input
+              type="text"
+              id="destination"
+              name="destination"
+              placeholder="Ex.: Parque Ibirapuera"
+              autocomplete="address-level2"
+              list="cities"
+              required
+            />
+          </div>
+          <div class="field-group">
+            <label for="distance">Distancia (km)</label>
+            <div class="distance-wrap">
+              <input
+                type="number"
+                id="distance"
+                name="distance"
+                placeholder="0"
+                min="0"
+                step="0.1"
+                readonly
+              />
+              <span class="distance-hint">automatico</span>
+            </div>
+          </div>
+
+          <div class="transport-selector">
+            <p>Modo de transporte</p>
+            <div class="transport-options">
+              <label class="chip">
+                <input type="radio" name="mode" value="bike" checked />
+                Bicicleta
+              </label>
+              <label class="chip">
+                <input type="radio" name="mode" value="car" />
+                Carro
+              </label>
+              <label class="chip">
+                <input type="radio" name="mode" value="bus" />
+                Onibus
+              </label>
+              <label class="chip">
+                <input type="radio" name="mode" value="truck" />
+                Caminhao
+              </label>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-btn">
+              Calcular emissao
+            </button>
+            <button type="button" class="secondary-btn" id="clear-btn">
+              Limpar
+            </button>
+          </div>
+
+          <div class="spinner" aria-live="polite" aria-hidden="true"></div>
+          <datalist id="cities"></datalist>
+        </form>
+      </section>
+
+      <section id="results" class="panel result-section hidden">
+        <h2>Resultado da emissao</h2>
+        <div class="result-grid">
+          <div class="result-card">
+            <h3>Emissao estimada</h3>
+            <p class="result-value" id="emission-value">0 kg CO2</p>
+            <p class="result-meta" id="emission-meta">
+              Distancia 0 km · modo bicicleta
+            </p>
+          </div>
+          <div class="result-card">
+            <h3>Creditos de carbono</h3>
+            <p class="result-value" id="credits-value">0 creditos</p>
+            <p class="result-meta" id="credits-meta">0 tonelada</p>
+          </div>
+          <div class="result-card">
+            <h3>Valor estimado</h3>
+            <p class="result-value" id="price-value">R$ 0,00</p>
+            <p class="result-meta">Preco de referencia: R$ 52 / tCO2</p>
+          </div>
+        </div>
+      </section>
+
+      <section id="comparison" class="panel result-section hidden">
+        <h2>Comparacao de transportes</h2>
+        <div class="comparison-grid" id="comparison-grid"></div>
+      </section>
+
+      <section id="credits" class="panel result-section hidden">
+        <h2>Creditos de carbono</h2>
+        <div class="credits-content">
+          <p>
+            Cada credito corresponde a 1 tonelada de CO2 compensada. Use o
+            resultado para planejar a neutralizacao da sua viagem.
+          </p>
+          <div class="credits-highlight">
+            <div>
+              <span class="credits-label">Total necessario</span>
+              <strong id="credits-total">0 creditos</strong>
+            </div>
+            <div>
+              <span class="credits-label">Investimento estimado</span>
+              <strong id="credits-price">R$ 0,00</strong>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-content">
+        <p>Desenvolvido por Hendrick • 2026</p>
+      </div>
+    </footer>
+
+    <script type="module" src="js/app.js"></script>
+  </body>
+</html>

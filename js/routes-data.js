@@ -1,0 +1,31 @@
+export const CITIES = [
+  "Sao Paulo",
+  "Campinas",
+  "Santos",
+  "Sorocaba",
+  "Ribeirao Preto",
+  "Rio de Janeiro",
+  "Belo Horizonte",
+  "Brasilia",
+  "Goiania",
+  "Curitiba",
+  "Florianopolis",
+  "Porto Alegre",
+  "Salvador",
+  "Recife",
+  "Fortaleza",
+];
+
+export const ROUTES = [
+  { from: "Sao Paulo", to: "Campinas", distance: 98 },
+  { from: "Sao Paulo", to: "Santos", distance: 80 },
+  { from: "Sao Paulo", to: "Sorocaba", distance: 104 },
+  { from: "Sao Paulo", to: "Ribeirao Preto", distance: 313 },
+  { from: "Rio de Janeiro", to: "Belo Horizonte", distance: 434 },
+  { from: "Rio de Janeiro", to: "Sao Paulo", distance: 429 },
+  { from: "Curitiba", to: "Florianopolis", distance: 300 },
+  { from: "Curitiba", to: "Porto Alegre", distance: 711 },
+  { from: "Brasilia", to: "Goiania", distance: 209 },
+  { from: "Salvador", to: "Recife", distance: 839 },
+  { from: "Recife", to: "Fortaleza", distance: 806 },
+];
